@@ -169,6 +169,11 @@ export default function StoryReader() {
     }
   };
 
+  const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (!isDragOver) setIsDragOver(true);
+  }, [isDragOver]);
+
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragOver(false);
@@ -215,7 +220,7 @@ export default function StoryReader() {
             ? "border-blue-400 bg-blue-50"
             : "border-gray-300 bg-white hover:border-blue-300 hover:bg-gray-50"
         }`}
-        onDragOver={(e) => { e.preventDefault(); if (!isDragOver) setIsDragOver(true); }}
+        onDragOver={handleDragOver}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
